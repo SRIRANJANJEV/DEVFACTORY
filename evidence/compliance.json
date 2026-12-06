@@ -1,0 +1,158 @@
+{
+  "run_id": "record-20261206-142454-9f7e",
+  "generated_at": "2026-12-06T14:25:17+00:00",
+  "rules": [
+    {
+      "rule_id": "R1",
+      "description": "Tasks are produced by the automated pipeline",
+      "status": "fail",
+      "evidence": "task.toml metadata.origin; ledger kinds human_edit/human_authored",
+      "failure_reason": "",
+      "timestamp": "2026-12-06T14:25:16+00:00"
+    },
+    {
+      "rule_id": "R2",
+      "description": "Repository is one of click, zod, jsoncpp",
+      "status": "pass",
+      "evidence": "runs/<id>/repo_snapshot.json",
+      "failure_reason": "https://github.com/pallets/click",
+      "timestamp": "2026-12-06T14:25:16+00:00"
+    },
+    {
+      "rule_id": "R3",
+      "description": "Real, recent, stable release commit where all tests pass",
+      "status": "pass",
+      "evidence": "repo_snapshot.json baseline",
+      "failure_reason": "",
+      "timestamp": "2026-12-06T14:25:16+00:00"
+    },
+    {
+      "rule_id": "R4",
+      "description": "Full 40-character base_commit in task.toml",
+      "status": "fail",
+      "evidence": "tasks/*/task.toml",
+      "failure_reason": "[]",
+      "timestamp": "2026-12-06T14:25:16+00:00"
+    },
+    {
+      "rule_id": "R5",
+      "description": "Tasks start from the unmodified base commit",
+      "status": "fail",
+      "evidence": "environment/Dockerfile checks",
+      "failure_reason": "{}",
+      "timestamp": "2026-12-06T14:25:16+00:00"
+    },
+    {
+      "rule_id": "R6",
+      "description": "Feature or behaviour change, not bug fix",
+      "status": "fail",
+      "evidence": "task_kind + nop probe (P2P green at base)",
+      "failure_reason": "",
+      "timestamp": "2026-12-06T14:25:16+00:00"
+    },
+    {
+      "rule_id": "R7",
+      "description": "Features do not exist upstream (F2P fail on upstream HEAD)",
+      "status": "fail",
+      "evidence": "certificate.novelty",
+      "failure_reason": "{}",
+      "timestamp": "2026-12-06T14:25:16+00:00"
+    },
+    {
+      "rule_id": "R8",
+      "description": "Tasks are substantively different",
+      "status": "fail",
+      "evidence": "evidence/diversity_matrix.json",
+      "failure_reason": "fewer than two certified tasks; diversity not computed",
+      "timestamp": "2026-12-06T14:25:16+00:00"
+    },
+    {
+      "rule_id": "R9",
+      "description": "Repository's own language, dependencies and test runner",
+      "status": "fail",
+      "evidence": "Dockerfile + test.sh",
+      "failure_reason": "",
+      "timestamp": "2026-12-06T14:25:16+00:00"
+    },
+    {
+      "rule_id": "R10",
+      "description": "Harbor 0.25.x",
+      "status": "pass",
+      "evidence": "harbor --version",
+      "failure_reason": "0.25.0",
+      "timestamp": "2026-12-06T14:25:16+00:00"
+    },
+    {
+      "rule_id": "R11",
+      "description": "Five-part package with fail_to_pass.json and pass_to_pass.json",
+      "status": "fail",
+      "evidence": "package.validate_task_dir + harbor lint",
+      "failure_reason": "{}",
+      "timestamp": "2026-12-06T14:25:16+00:00"
+    },
+    {
+      "rule_id": "R12",
+      "description": "instruction.md is the only file the agent sees",
+      "status": "fail",
+      "evidence": "leaklint gate + Dockerfile copies nothing",
+      "failure_reason": "{}",
+      "timestamp": "2026-12-06T14:25:16+00:00"
+    },
+    {
+      "rule_id": "R13",
+      "description": "Harbor nop gives 0.0",
+      "status": "not_executed",
+      "evidence": "evidence/<task>/harbor_*",
+      "failure_reason": "no Harbor runs recorded",
+      "timestamp": "2026-12-06T14:25:16+00:00"
+    },
+    {
+      "rule_id": "R14",
+      "description": "Harbor oracle gives 1.0",
+      "status": "not_executed",
+      "evidence": "evidence/<task>/harbor_*",
+      "failure_reason": "no Harbor runs recorded",
+      "timestamp": "2026-12-06T14:25:16+00:00"
+    },
+    {
+      "rule_id": "R15",
+      "description": "Reward rule: regression failure 0.0, else share of feature tests",
+      "status": "fail",
+      "evidence": "backend/tests/test_grader.py executed now + partial-implementation probe",
+      "failure_reason": "",
+      "timestamp": "2026-12-06T14:25:17+00:00"
+    },
+    {
+      "rule_id": "R16",
+      "description": "No external network or real credentials in tests",
+      "status": "fail",
+      "evidence": "task.toml verifier.network_mode + secret scan",
+      "failure_reason": "{}",
+      "timestamp": "2026-12-06T14:25:17+00:00"
+    },
+    {
+      "rule_id": "R17",
+      "description": "No vulnerability or malicious-code tasks",
+      "status": "requires_human_signoff",
+      "evidence": "discover content filter + ledger human_signoff",
+      "failure_reason": "automated filter applied; a human must sign off (devfactory signoff --rule R17)",
+      "timestamp": "2026-12-06T14:25:17+00:00"
+    },
+    {
+      "rule_id": "R18",
+      "description": "All models and tools declared",
+      "status": "pass",
+      "evidence": "evidence/models_and_tools.md generated from the ledger; docs/TECHNICAL.md",
+      "failure_reason": "models in ledger: []",
+      "timestamp": "2026-12-06T14:25:17+00:00"
+    },
+    {
+      "rule_id": "R19",
+      "description": "Mutation testing reported in every certificate",
+      "status": "fail",
+      "evidence": "evidence/<task>/mutation",
+      "failure_reason": "{}",
+      "timestamp": "2026-12-06T14:25:17+00:00"
+    }
+  ]
+}

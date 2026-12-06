@@ -1,0 +1,130 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..2399bb3 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..fa89952 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,6 +4,7 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -907,6 +908,105 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++class ByteSizeInfoDict(ParamTypeInfoDict):
++    min: int | None
++    max: int | None
++
++
++class ByteSize(ParamType[int]):
++    """Converts human-readable data sizes such as ``"512"``, ``"1.5MB"`` or
++    ``"4 KiB"`` into an integer number of bytes.
++
++    Decimal units (``K``/``KB``, ``M``/``MB``, ``G``/``GB``, ``T``/``TB``) are
++    powers of 1000 and binary units (``KiB``, ``MiB``, ``GiB``, ``TiB``) are
++    powers of 1024. Units are case-insensitive and ``B`` means bytes. The
++    result must be a whole number of bytes.
++
++    :param min: Smallest accepted size in bytes (inclusive).
++    :param max: Largest accepted size in bytes (inclusive).
++    """
++
++    name = "bytesize"
++
++    _UNITS: t.ClassVar[dict[str, int]] = {
++        "": 1,
++        "b": 1,
++        "k": 1000,
++        "kb": 1000,
++        "m": 1000**2,
++        "mb": 1000**2,
++        "g": 1000**3,
++        "gb": 1000**3,
++        "t": 1000**4,
++        "tb": 1000**4,
++        "kib": 1024,
++        "mib": 1024**2,
++        "gib": 1024**3,
++        "tib": 1024**4,
++    }
++    _PATTERN = re.compile(r"^(\d+)(?:\.(\d+))?\s*([a-zA-Z]*)$")
++
++    def __init__(self, min: int | None = None, max: int | None = None) -> None:
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> ByteSizeInfoDict:
++        return {"min": self.min, "max": self.max, **super().to_info_dict()}
++
++    def _parse(self, text: str) -> int | None:
++        match = self._PATTERN.match(text.strip())
++        if match is None:
++            return None
++        whole, fraction, unit = match.groups()
++        multiplier = self._UNITS.get(unit.lower())
++        if multiplier is None:
++            return None
++        fraction = fraction or ""
++        scale = 10 ** len(fraction)
++        numerator = (int(whole) * scale + int(fraction or "0")) * multiplier
++        if numerator % scale:
++            return None
++        return numerator // scale
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        if isinstance(value, int) and not isinstance(value, bool):
++            size: int | None = value if value >= 0 else None
++        else:
++            size = self._parse(str(value))
++
++        if size is None:
++            self.fail(
++                _("{value!r} is not a valid byte size.").format(value=value),
++                param,
++                ctx,
++            )
++
++        if self.min is not None and size < self.min:
++            self.fail(
++                _("{value!r} is smaller than the minimum of {min} bytes.").format(
++                    value=value, min=self.min
++                ),
++                param,
++                ctx,
++            )
++
++        if self.max is not None and size > self.max:
++            self.fail(
++                _("{value!r} is larger than the maximum of {max} bytes.").format(
++                    value=value, max=self.max
++                ),
++                param,
++                ctx,
++            )
++
++        return size
++
++    def __repr__(self) -> str:
++        return "ByteSize"
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None

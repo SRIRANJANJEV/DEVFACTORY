@@ -1,0 +1,21 @@
+# DEVFACTORY environment for {repo_id} (generated - do not edit by hand).
+# The repository is checked out at the verified base commit and NOTHING is applied to it.
+FROM {base_image}
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git ca-certificates \
+ && rm -rf /var/lib/apt/lists/* \
+ && git config --system --add safe.directory /app \
+ && useradd --create-home --uid 1000 agent
+
+WORKDIR /app
+RUN git init -q . \
+ && git remote add origin {repo_url}.git \
+ && git fetch -q --depth 1 origin {base_commit} \
+ && git checkout -q --detach FETCH_HEAD \
+ && test "$(git rev-parse HEAD)" = "{base_commit}" \
+ && test -z "$(git status --porcelain)"
+
+# Native development install plus the pinned test runner used by the verifier.
+RUN pip install --no-cache-dir -e . {test_requirements} \
+ && chown -R agent:agent /app

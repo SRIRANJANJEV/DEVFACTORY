@@ -1,0 +1,917 @@
+{
+  "summary": {
+    "tool": "devfactory.pymutate (diff-scoped AST operators)",
+    "sites_found": 71,
+    "sampled": 60,
+    "total": 60,
+    "killed": 50,
+    "survived": 10,
+    "invalid": 0,
+    "timeouts": 0,
+    "score": 0.8333,
+    "threshold": 0.6,
+    "note": "survivors may include equivalent mutants; they are counted as survived, never killed"
+  },
+  "mutants": [
+    {
+      "id": "M001",
+      "file": "src/click/types.py",
+      "line": 954,
+      "operator": "return_none",
+      "description": "return None instead of value",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac6_info_dict"
+      ]
+    },
+    {
+      "id": "M002",
+      "file": "src/click/types.py",
+      "line": 958,
+      "operator": "negate_if",
+      "description": "negate if-condition",
+      "status": "killed",
+      "reward": 0.2,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M003",
+      "file": "src/click/types.py",
+      "line": 962,
+      "operator": "negate_if",
+      "description": "negate if-condition",
+      "status": "killed",
+      "reward": 0.371429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M004",
+      "file": "src/click/types.py",
+      "line": 967,
+      "operator": "negate_if",
+      "description": "negate if-condition",
+      "status": "killed",
+      "reward": 0.342857,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M005",
+      "file": "src/click/types.py",
+      "line": 969,
+      "operator": "return_none",
+      "description": "return None instead of value",
+      "status": "killed",
+      "reward": 0.4,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M006",
+      "file": "src/click/types.py",
+      "line": 974,
+      "operator": "negate_if",
+      "description": "negate if-condition",
+      "status": "killed",
+      "reward": 0.114286,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M007",
+      "file": "src/click/types.py",
+      "line": 979,
+      "operator": "negate_if",
+      "description": "negate if-condition",
+      "status": "killed",
+      "reward": 0.057143,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M008",
+      "file": "src/click/types.py",
+      "line": 986,
+      "operator": "negate_if",
+      "description": "negate if-condition",
+      "status": "killed",
+      "reward": 0.371429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M009",
+      "file": "src/click/types.py",
+      "line": 995,
+      "operator": "negate_if",
+      "description": "negate if-condition",
+      "status": "killed",
+      "reward": 0.4,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M010",
+      "file": "src/click/types.py",
+      "line": 1004,
+      "operator": "return_none",
+      "description": "return None instead of value",
+      "status": "killed",
+      "reward": 0.428571,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M011",
+      "file": "src/click/types.py",
+      "line": 1007,
+      "operator": "return_none",
+      "description": "return None instead of value",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_exported_param_type"
+      ]
+    },
+    {
+      "id": "M012",
+      "file": "src/click/types.py",
+      "line": 933,
+      "operator": "int_plus1",
+      "description": "constant 1 -> 2",
+      "status": "killed",
+      "reward": 0.942857,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac4_invalid_values[1.5B]"
+      ]
+    },
+    {
+      "id": "M013",
+      "file": "src/click/types.py",
+      "line": 934,
+      "operator": "int_plus1",
+      "description": "constant 1000 -> 1001",
+      "status": "killed",
+      "reward": 0.914286,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac5_bounds_inclusive"
+      ]
+    },
+    {
+      "id": "M014",
+      "file": "src/click/types.py",
+      "line": 935,
+      "operator": "int_plus1",
+      "description": "constant 1000 -> 1001",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]"
+      ]
+    },
+    {
+      "id": "M015",
+      "file": "src/click/types.py",
+      "line": 936,
+      "operator": "binop",
+      "description": "swap Pow -> Mult",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M016",
+      "file": "src/click/types.py",
+      "line": 937,
+      "operator": "binop",
+      "description": "swap Pow -> Mult",
+      "status": "killed",
+      "reward": 0.942857,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[3MB-3000000]"
+      ]
+    },
+    {
+      "id": "M017",
+      "file": "src/click/types.py",
+      "line": 938,
+      "operator": "binop",
+      "description": "swap Pow -> Mult",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]"
+      ]
+    },
+    {
+      "id": "M018",
+      "file": "src/click/types.py",
+      "line": 939,
+      "operator": "binop",
+      "description": "swap Pow -> Mult",
+      "status": "survived",
+      "reward": 1.0,
+      "failing_tests": []
+    },
+    {
+      "id": "M019",
+      "file": "src/click/types.py",
+      "line": 940,
+      "operator": "binop",
+      "description": "swap Pow -> Mult",
+      "status": "survived",
+      "reward": 1.0,
+      "failing_tests": []
+    },
+    {
+      "id": "M020",
+      "file": "src/click/types.py",
+      "line": 941,
+      "operator": "binop",
+      "description": "swap Pow -> Mult",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2TB-2000000000000]"
+      ]
+    },
+    {
+      "id": "M021",
+      "file": "src/click/types.py",
+      "line": 943,
+      "operator": "binop",
+      "description": "swap Pow -> Mult",
+      "status": "killed",
+      "reward": 0.942857,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac3_binary_units[1MiB-1048576]",
+        "tests/test_df_df_bytesize.py::test_ac5_above_maximum"
+      ]
+    },
+    {
+      "id": "M022",
+      "file": "src/click/types.py",
+      "line": 944,
+      "operator": "binop",
+      "description": "swap Pow -> Mult",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac3_binary_units[2GiB-2147483648]"
+      ]
+    },
+    {
+      "id": "M023",
+      "file": "src/click/types.py",
+      "line": 945,
+      "operator": "binop",
+      "description": "swap Pow -> Mult",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac3_binary_units[1TiB-1099511627776]"
+      ]
+    },
+    {
+      "id": "M024",
+      "file": "src/click/types.py",
+      "line": 958,
+      "operator": "cmp:0",
+      "description": "swap Is -> IsNot",
+      "status": "killed",
+      "reward": 0.2,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M025",
+      "file": "src/click/types.py",
+      "line": 964,
+      "operator": "boolop",
+      "description": "swap and/or",
+      "status": "killed",
+      "reward": 0.342857,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M026",
+      "file": "src/click/types.py",
+      "line": 965,
+      "operator": "binop",
+      "description": "swap Pow -> Mult",
+      "status": "killed",
+      "reward": 0.457143,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2TB-2000000000000]"
+      ]
+    },
+    {
+      "id": "M027",
+      "file": "src/click/types.py",
+      "line": 966,
+      "operator": "binop",
+      "description": "swap Mult -> FloorDiv",
+      "status": "killed",
+      "reward": 0.514286,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2TB-2000000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[3MB-3000000]",
+        "tests/test_df_df_bytesize.py::test_ac3_binary_units[0.5KiB-512]",
+        "tests/test_df_df_bytesize.py::test_ac3_binary_units[1KiB-1024]"
+      ]
+    },
+    {
+      "id": "M028",
+      "file": "src/click/types.py",
+      "line": 967,
+      "operator": "binop",
+      "description": "swap Mod -> FloorDiv",
+      "status": "killed",
+      "reward": 0.4,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2TB-2000000000000]"
+      ]
+    },
+    {
+      "id": "M029",
+      "file": "src/click/types.py",
+      "line": 968,
+      "operator": "return_none",
+      "description": "return None instead of value",
+      "status": "survived",
+      "reward": 1.0,
+      "failing_tests": []
+    },
+    {
+      "id": "M030",
+      "file": "src/click/types.py",
+      "line": 969,
+      "operator": "binop",
+      "description": "swap FloorDiv -> Mult",
+      "status": "killed",
+      "reward": 0.942857,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac3_binary_units[0.5KiB-512]"
+      ]
+    },
+    {
+      "id": "M031",
+      "file": "src/click/types.py",
+      "line": 974,
+      "operator": "boolop",
+      "description": "swap and/or",
+      "status": "killed",
+      "reward": 0.114286,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M032",
+      "file": "src/click/types.py",
+      "line": 979,
+      "operator": "cmp:0",
+      "description": "swap Is -> IsNot",
+      "status": "killed",
+      "reward": 0.057143,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M033",
+      "file": "src/click/types.py",
+      "line": 980,
+      "operator": "drop_call",
+      "description": "remove call statement",
+      "status": "killed",
+      "reward": 0.685714,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac4_bad_parameter_raised_directly",
+        "tests/test_df_df_bytesize.py::test_ac4_invalid_values[-1]",
+        "tests/test_df_df_bytesize.py::test_ac4_invalid_values[0.0001K]",
+        "tests/test_df_df_bytesize.py::test_ac4_invalid_values[1 2]",
+        "tests/test_df_df_bytesize.py::test_ac4_invalid_values[1.5B]",
+        "tests/test_df_df_bytesize.py::test_ac4_invalid_values[1.K]",
+        "tests/test_df_df_bytesize.py::test_ac4_invalid_values[1XB]",
+        "tests/test_df_df_bytesize.py::test_ac4_invalid_values[KB]",
+        "tests/test_df_df_bytesize.py::test_ac4_invalid_values[]",
+        "tests/test_df_df_bytesize.py::test_ac4_invalid_values[abc]"
+      ]
+    },
+    {
+      "id": "M034",
+      "file": "src/click/types.py",
+      "line": 986,
+      "operator": "boolop",
+      "description": "swap and/or",
+      "status": "killed",
+      "reward": 0.4,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M035",
+      "file": "src/click/types.py",
+      "line": 995,
+      "operator": "boolop",
+      "description": "swap and/or",
+      "status": "killed",
+      "reward": 0.428571,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M036",
+      "file": "src/click/types.py",
+      "line": 996,
+      "operator": "drop_call",
+      "description": "remove call statement",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac5_above_maximum"
+      ]
+    },
+    {
+      "id": "M037",
+      "file": "src/click/types.py",
+      "line": 936,
+      "operator": "int_plus1",
+      "description": "constant 1000 -> 1001",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M038",
+      "file": "src/click/types.py",
+      "line": 936,
+      "operator": "int_plus1",
+      "description": "constant 2 -> 3",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M039",
+      "file": "src/click/types.py",
+      "line": 937,
+      "operator": "int_plus1",
+      "description": "constant 1000 -> 1001",
+      "status": "killed",
+      "reward": 0.942857,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[3MB-3000000]"
+      ]
+    },
+    {
+      "id": "M040",
+      "file": "src/click/types.py",
+      "line": 937,
+      "operator": "int_plus1",
+      "description": "constant 2 -> 3",
+      "status": "killed",
+      "reward": 0.942857,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[3MB-3000000]"
+      ]
+    },
+    {
+      "id": "M041",
+      "file": "src/click/types.py",
+      "line": 938,
+      "operator": "int_plus1",
+      "description": "constant 1000 -> 1001",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]"
+      ]
+    },
+    {
+      "id": "M042",
+      "file": "src/click/types.py",
+      "line": 938,
+      "operator": "int_plus1",
+      "description": "constant 3 -> 4",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]"
+      ]
+    },
+    {
+      "id": "M043",
+      "file": "src/click/types.py",
+      "line": 939,
+      "operator": "int_plus1",
+      "description": "constant 1000 -> 1001",
+      "status": "survived",
+      "reward": 1.0,
+      "failing_tests": []
+    },
+    {
+      "id": "M044",
+      "file": "src/click/types.py",
+      "line": 939,
+      "operator": "int_plus1",
+      "description": "constant 3 -> 4",
+      "status": "survived",
+      "reward": 1.0,
+      "failing_tests": []
+    },
+    {
+      "id": "M045",
+      "file": "src/click/types.py",
+      "line": 940,
+      "operator": "int_plus1",
+      "description": "constant 1000 -> 1001",
+      "status": "survived",
+      "reward": 1.0,
+      "failing_tests": []
+    },
+    {
+      "id": "M046",
+      "file": "src/click/types.py",
+      "line": 940,
+      "operator": "int_plus1",
+      "description": "constant 4 -> 5",
+      "status": "survived",
+      "reward": 1.0,
+      "failing_tests": []
+    },
+    {
+      "id": "M047",
+      "file": "src/click/types.py",
+      "line": 941,
+      "operator": "int_plus1",
+      "description": "constant 1000 -> 1001",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2TB-2000000000000]"
+      ]
+    },
+    {
+      "id": "M048",
+      "file": "src/click/types.py",
+      "line": 941,
+      "operator": "int_plus1",
+      "description": "constant 4 -> 5",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2TB-2000000000000]"
+      ]
+    },
+    {
+      "id": "M049",
+      "file": "src/click/types.py",
+      "line": 943,
+      "operator": "int_plus1",
+      "description": "constant 1024 -> 1025",
+      "status": "killed",
+      "reward": 0.942857,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac3_binary_units[1MiB-1048576]",
+        "tests/test_df_df_bytesize.py::test_ac5_above_maximum"
+      ]
+    },
+    {
+      "id": "M050",
+      "file": "src/click/types.py",
+      "line": 943,
+      "operator": "int_plus1",
+      "description": "constant 2 -> 3",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac3_binary_units[1MiB-1048576]"
+      ]
+    },
+    {
+      "id": "M051",
+      "file": "src/click/types.py",
+      "line": 944,
+      "operator": "int_plus1",
+      "description": "constant 3 -> 4",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac3_binary_units[2GiB-2147483648]"
+      ]
+    },
+    {
+      "id": "M052",
+      "file": "src/click/types.py",
+      "line": 945,
+      "operator": "int_plus1",
+      "description": "constant 1024 -> 1025",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac3_binary_units[1TiB-1099511627776]"
+      ]
+    },
+    {
+      "id": "M053",
+      "file": "src/click/types.py",
+      "line": 965,
+      "operator": "int_plus1",
+      "description": "constant 10 -> 11",
+      "status": "killed",
+      "reward": 0.914286,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac3_binary_units[0.5KiB-512]",
+        "tests/test_df_df_bytesize.py::test_ac5_above_maximum"
+      ]
+    },
+    {
+      "id": "M054",
+      "file": "src/click/types.py",
+      "line": 974,
+      "operator": "drop_not",
+      "description": "remove 'not'",
+      "status": "survived",
+      "reward": 1.0,
+      "failing_tests": []
+    },
+    {
+      "id": "M055",
+      "file": "src/click/types.py",
+      "line": 986,
+      "operator": "cmp:0",
+      "description": "swap IsNot -> Is",
+      "status": "killed",
+      "reward": 0.4,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M056",
+      "file": "src/click/types.py",
+      "line": 986,
+      "operator": "cmp:0",
+      "description": "swap Lt -> LtE",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac5_bounds_inclusive"
+      ]
+    },
+    {
+      "id": "M057",
+      "file": "src/click/types.py",
+      "line": 995,
+      "operator": "cmp:0",
+      "description": "swap IsNot -> Is",
+      "status": "killed",
+      "reward": 0.428571,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[  42 -42]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[0-0]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[512-512]",
+        "tests/test_df_df_bytesize.py::test_ac1_plain_bytes[7B-7]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1.5K-1500]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[10 MB-10000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1K-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1g-1000000000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[1kb-1000]",
+        "tests/test_df_df_bytesize.py::test_ac2_decimal_units[2M-2000000]"
+      ]
+    },
+    {
+      "id": "M058",
+      "file": "src/click/types.py",
+      "line": 995,
+      "operator": "cmp:0",
+      "description": "swap Gt -> GtE",
+      "status": "killed",
+      "reward": 0.971429,
+      "failing_tests": [
+        "tests/test_df_df_bytesize.py::test_ac5_bounds_inclusive"
+      ]
+    },
+    {
+      "id": "M059",
+      "file": "src/click/types.py",
+      "line": 975,
+      "operator": "cmp:0",
+      "description": "swap GtE -> Gt",
+      "status": "survived",
+      "reward": 1.0,
+      "failing_tests": []
+    },
+    {
+      "id": "M060",
+      "file": "src/click/types.py",
+      "line": 975,
+      "operator": "int_plus1",
+      "description": "constant 0 -> 1",
+      "status": "survived",
+      "reward": 1.0,
+      "failing_tests": []
+    }
+  ]
+}

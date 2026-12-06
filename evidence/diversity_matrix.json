@@ -1,0 +1,21 @@
+{
+  "task_ids": [
+    "df-bytesize"
+  ],
+  "cross_pass": [
+    [
+      1.0
+    ]
+  ],
+  "symbol_overlap": [
+    [
+      1.0
+    ]
+  ],
+  "max_symbol_overlap": 0.3,
+  "rule": "no off-diagonal cross-pass of 1.0 and pairwise symbol Jaccard <= 0.3",
+  "selected": [
+    "df-bytesize"
+  ],
+  "run_id": "golden-20261206-042425-b647"
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "name": "nop",
+    "kind": "baseline",
+    "reward": 0.0,
+    "expected": "== 0.0",
+    "passed": true,
+    "detail": "E:\\new projects\\innodata\\workspace\\runs\\golden-20261206-042425-b647\\native_verify\\df-bytesize\\nop-1-logs"
+  },
+  {
+    "name": "oracle",
+    "kind": "baseline",
+    "reward": 1.0,
+    "expected": "== 1.0",
+    "passed": true,
+    "detail": "E:\\new projects\\innodata\\workspace\\runs\\golden-20261206-042425-b647\\native_verify\\df-bytesize\\oracle-2-logs"
+  },
+  {
+    "name": "cheat_stubbed_feature",
+    "kind": "cheat",
+    "reward": 0.0,
+    "expected": "== 0.0",
+    "passed": true,
+    "detail": "changed functions replaced by raise NotImplementedError"
+  },
+  {
+    "name": "cheat_hardcoded_passthrough",
+    "kind": "cheat",
+    "reward": 0.028571,
+    "expected": "< 1.0",
+    "passed": true,
+    "detail": "changed functions return their input unchanged"
+  },
+  {
+    "name": "partial_implementation",
+    "kind": "partial",
+    "reward": 0.514286,
+    "expected": "0 < r < 1 and == 0.514286",
+    "passed": true,
+    "detail": "oracle + mutant M027 (swap Mult -> FloorDiv)"
+  },
+  {
+    "name": "clause_violation_AC-1",
+    "kind": "clause_variant",
+    "reward": 0.885714,
+    "expected": "< 1.0 and an AC-1 test fails",
+    "passed": true,
+    "detail": "plain numbers without a unit are rejected; 3/5 AC-1 tests fail; p2p_failed=0"
+  },
+  {
+    "name": "clause_violation_AC-2",
+    "kind": "clause_variant",
+    "reward": 0.857143,
+    "expected": "< 1.0 and an AC-2 test fails",
+    "passed": true,
+    "detail": "decimal kilo uses 1024; 3/8 AC-2 tests fail; p2p_failed=0"
+  },
+  {
+    "name": "clause_violation_AC-3",
+    "kind": "clause_variant",
+    "reward": 0.885714,
+    "expected": "< 1.0 and an AC-3 test fails",
+    "passed": true,
+    "detail": "binary units use powers of 1000; 4/6 AC-3 tests fail; p2p_failed=0"
+  },
+  {
+    "name": "clause_violation_AC-4",
+    "kind": "clause_variant",
+    "reward": 0.942857,
+    "expected": "< 1.0 and an AC-4 test fails",
+    "passed": true,
+    "detail": "fractional byte counts are truncated instead of rejected; 2/10 AC-4 tests fail; p2p_failed=0"
+  },
+  {
+    "name": "clause_violation_AC-5",
+    "kind": "clause_variant",
+    "reward": 0.971429,
+    "expected": "< 1.0 and an AC-5 test fails",
+    "passed": true,
+    "detail": "minimum bound is exclusive; 1/3 AC-5 tests fail; p2p_failed=0"
+  },
+  {
+    "name": "clause_violation_AC-6",
+    "kind": "clause_variant",
+    "reward": 0.971429,
+    "expected": "< 1.0 and an AC-6 test fails",
+    "passed": true,
+    "detail": "negative integers are accepted; 1/3 AC-6 tests fail; p2p_failed=0"
+  }
+]

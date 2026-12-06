@@ -1,0 +1,29 @@
+{
+  "task_id": "df-bytesize",
+  "agent": "nop",
+  "command": [
+    "harbor",
+    "run",
+    "--path",
+    "E:\\new projects\\innodata\\tasks\\df-bytesize",
+    "--agent",
+    "nop",
+    "--jobs-dir",
+    "E:\\new projects\\innodata\\evidence\\df-bytesize\\harbor_nop",
+    "--job-name",
+    "df-bytesize-nop",
+    "--n-concurrent",
+    "1"
+  ],
+  "harbor_version": "0.25.0",
+  "job_dir": null,
+  "exit_code": null,
+  "reward": null,
+  "expected": 0.0,
+  "passed": false,
+  "failure_class": "docker_failure",
+  "detail": "not executed: docker CLI not found on PATH",
+  "duration_sec": 0.0,
+  "timestamp": "2026-12-06T04:27:17+00:00",
+  "executor": "harbor"
+}

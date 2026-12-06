@@ -1,0 +1,40 @@
+schema_version = "1.4"
+# Only the agent's working tree crosses into the separate verifier container.
+artifacts = ["/app"]
+
+[task]
+name = "visionx/df-bytesize"
+version = "1.0.0"
+description = "Add a ByteSize parameter type for human-readable data sizes"
+keywords = ["devfactory", "python", "feature"]
+
+[metadata]
+repository = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_tag = "8.5.1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+task_kind = "feature"
+criteria = ["AC-1", "AC-2", "AC-3", "AC-4", "AC-5", "AC-6"]
+generator = "devfactory 0.1.0"
+origin = "golden-human-authored"
+run_id = "golden-20261206-042425-b647"
+certificate = "evidence/df-bytesize/certificate.json"
+category = "software_engineering"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+workdir = "/app"

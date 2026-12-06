@@ -1,0 +1,17 @@
+{
+  "_note": "Human-authored clause-violating variants for the golden task (logged as human_authored in the ledger). Each applies to the oracle and must be detected by the tests of the criterion it violates.",
+  "variants": [
+    {"criterion": "AC-1", "description": "plain numbers without a unit are rejected",
+     "edits": [{"path": "src/click/types.py", "search": "        \"\": 1,\n", "replace": ""}]},
+    {"criterion": "AC-2", "description": "decimal kilo uses 1024",
+     "edits": [{"path": "src/click/types.py", "search": "        \"k\": 1000,\n        \"kb\": 1000,\n", "replace": "        \"k\": 1024,\n        \"kb\": 1024,\n"}]},
+    {"criterion": "AC-3", "description": "binary units use powers of 1000",
+     "edits": [{"path": "src/click/types.py", "search": "        \"kib\": 1024,\n        \"mib\": 1024**2,\n", "replace": "        \"kib\": 1000,\n        \"mib\": 1000**2,\n"}]},
+    {"criterion": "AC-4", "description": "fractional byte counts are truncated instead of rejected",
+     "edits": [{"path": "src/click/types.py", "search": "        if numerator % scale:\n            return None\n", "replace": ""}]},
+    {"criterion": "AC-5", "description": "minimum bound is exclusive",
+     "edits": [{"path": "src/click/types.py", "search": "size < self.min", "replace": "size <= self.min"}]},
+    {"criterion": "AC-6", "description": "negative integers are accepted",
+     "edits": [{"path": "src/click/types.py", "search": "value if value >= 0 else None", "replace": "value"}]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "ran": true,
+  "ok": true,
+  "exit_code": 0,
+  "findings": [],
+  "command": [
+    "harbor",
+    "lint",
+    "E:\\new projects\\innodata\\tasks\\df-bytesize",
+    "--json"
+  ],
+  "output_tail": "[]\n"
+}
