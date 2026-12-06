@@ -2,12 +2,22 @@
   "name": "devfactory-ui",
   "private": true,
   "version": "0.1.0",
+  "description": "DEVFACTORY - AI-powered coding task factory",
+  "main": "electron.js",
+  "author": "Team VISION X",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "electron": "electron .",
+    "electron:dev": "concurrently \"npm run dev\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "electron:build": "npm run build && electron-builder -w",
+    "electron:build:win": "npm run build && electron-builder --win",
+    "electron:build:linux": "npm run build && electron-builder --linux",
+    "electron:build:mac": "npm run build && electron-builder --mac"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -19,8 +29,33 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^9.2.5",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~5.9.3",
-    "vite": "^8.4.1"
+    "vite": "^8.4.1",
+    "wait-on": "^8.0.5"
+  },
+  "build": {
+    "appId": "com.devfactory.app",
+    "productName": "DEVFACTORY",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "dist/**/*",
+      "electron.js",
+      "preload.js"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
   }
 }
