@@ -89,7 +89,7 @@ function createWindow() {
   mainWindow.loadURL(`http://127.0.0.1:${PORT}`).catch((err) => {
     console.error('Failed to load URL:', err);
     // Show error page
-    mainWindow.loadFile(path.join(__dirname, 'dist', 'index.html'));
+    mainWindow.loadFile(path.join(__dirname, 'error.html'));
   });
 
   // Show window when ready

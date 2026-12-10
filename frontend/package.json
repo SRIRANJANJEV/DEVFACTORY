@@ -47,6 +47,7 @@
       "dist/**/*",
       "electron.cjs",
       "preload.cjs",
+      "error.html",
       "../backend/**/*",
       "../prompts/**/*",
       "../golden/**/*"
