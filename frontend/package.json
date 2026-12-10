@@ -46,7 +46,24 @@
     "files": [
       "dist/**/*",
       "electron.cjs",
-      "preload.js"
+      "preload.cjs",
+      "../backend/**/*",
+      "../prompts/**/*",
+      "../golden/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../backend",
+        "to": "backend"
+      },
+      {
+        "from": "../prompts",
+        "to": "prompts"
+      },
+      {
+        "from": "../golden",
+        "to": "golden"
+      }
     ],
     "win": {
       "target": "nsis"

@@ -1,41 +1,50 @@
-const { app, BrowserWindow, Tray, Menu, shell, nativeImage } = require('electron');
+const { app, BrowserWindow, Tray, Menu, shell } = require('electron');
 const path = require('path');
-const { spawn, exec } = require('child_process');
+const { spawn } = require('child_process');
 const fs = require('fs');
+const http = require('http');
 
 let mainWindow = null;
 let tray = null;
 let serverProcess = null;
 const PORT = 8000;
 
-// Check if server is already running
-async function checkServer() {
-  try {
-    const response = await fetch(`http://127.0.0.1:${PORT}/api/system/health`);
-    return response.ok;
-  } catch {
-    return false;
-  }
+// Check if server is already running using Node.js http (more compatible than fetch)
+function checkServer() {
+  return new Promise((resolve) => {
+    const req = http.get(`http://127.0.0.1:${PORT}/api/system/health`, (res) => {
+      resolve(res.statusCode === 200);
+    });
+    req.on('error', () => resolve(false));
+    req.setTimeout(2000, () => {
+      req.destroy();
+      resolve(false);
+    });
+  });
 }
 
 // Start the Python server
 function startServer() {
   const isDev = process.env.NODE_ENV === 'development';
+  
+  // In production, we'll look for Python in the system PATH
+  // The backend files should be bundled with the app
   const serverPath = isDev
     ? path.join(__dirname, '..', '.venv', 'Scripts', 'python.exe')
-    : path.join(process.resourcesPath, 'python', 'python.exe');
-
+    : 'python'; // Use system Python in production
+  
   const scriptPath = isDev
     ? path.join(__dirname, '..', 'backend')
-    : path.join(process.resourcesPath, 'backend');
+    : path.join(__dirname, '..', 'backend');
 
-  console.log('Starting server:', serverPath);
+  console.log('Starting server with:', serverPath);
   console.log('Script path:', scriptPath);
 
   serverProcess = spawn(serverPath, ['-m', 'uvicorn', 'devfactory.api.main:app', '--host', '127.0.0.1', '--port', PORT.toString()], {
     cwd: scriptPath,
     env: { ...process.env, DEVFACTORY_ROOT: path.join(app.getPath('userData'), 'data') },
-    shell: true
+    shell: true,
+    detached: false
   });
 
   serverProcess.stdout.on('data', (data) => {
@@ -50,6 +59,10 @@ function startServer() {
     console.log(`Server process exited with code ${code}`);
     serverProcess = null;
   });
+
+  serverProcess.on('error', (err) => {
+    console.error('Failed to start server:', err);
+  });
 }
 
 function createWindow() {
@@ -58,22 +71,31 @@ function createWindow() {
     height: 900,
     minWidth: 1024,
     minHeight: 768,
-    icon: path.join(__dirname, 'assets', 'icon.png'),
     title: 'DEVFACTORY',
     frame: true,
     titleBarStyle: 'default',
     backgroundColor: '#0a0a0a',
+    show: false, // Don't show until loaded
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
       enableRemoteModule: false,
-      preload: path.join(__dirname, 'preload.js'),
+      preload: path.join(__dirname, 'preload.cjs'),
       webSecurity: true
     }
   });
 
-  // Load the app
-  mainWindow.loadURL(`http://127.0.0.1:${PORT}`);
+  // Load the app with error handling
+  mainWindow.loadURL(`http://127.0.0.1:${PORT}`).catch((err) => {
+    console.error('Failed to load URL:', err);
+    // Show error page
+    mainWindow.loadFile(path.join(__dirname, 'dist', 'index.html'));
+  });
+
+  // Show window when ready
+  mainWindow.once('ready-to-show', () => {
+    mainWindow.show();
+  });
 
   // Open external links in browser
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
@@ -87,7 +109,9 @@ function createWindow() {
 }
 
 function createTray() {
-  // Create system tray without icon (the corrupted base64 caused the syntax error)
+  // Create tray without icon initially (to avoid icon errors)
+  tray = new Tray(nativeImage.createEmpty());
+  
   const contextMenu = Menu.buildFromTemplate([
     { label: 'Open DEVFACTORY', click: () => {
       if (mainWindow) {
@@ -103,7 +127,11 @@ function createTray() {
     { type: 'separator' },
     { label: 'Quit', click: () => {
       if (serverProcess) {
-        serverProcess.kill();
+        try {
+          serverProcess.kill('SIGTERM');
+        } catch (e) {
+          console.error('Error killing server:', e);
+        }
       }
       app.quit();
     }}
@@ -125,7 +153,6 @@ function createTray() {
 app.whenReady().then(async () => {
   // Create data directory
   const dataDir = path.join(app.getPath('userData'), 'data');
-  const fs = require('fs');
   if (!fs.existsSync(dataDir)) {
     fs.mkdirSync(dataDir, { recursive: true });
   }
@@ -134,8 +161,16 @@ app.whenReady().then(async () => {
   const serverRunning = await checkServer();
   if (!serverRunning) {
     startServer();
-    // Wait for server to start
-    await new Promise(resolve => setTimeout(resolve, 3000));
+    // Wait for server to start with retries
+    let attempts = 0;
+    const maxAttempts = 10;
+    while (attempts < maxAttempts) {
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      const isUp = await checkServer();
+      if (isUp) break;
+      attempts++;
+      console.log(`Waiting for server... attempt ${attempts + 1}/${maxAttempts}`);
+    }
   }
 
   createWindow();
@@ -148,15 +183,29 @@ app.whenReady().then(async () => {
   });
 
   app.on('window-all-closed', () => {
-    // Don't quit on Windows/macOS when all windows closed (keep in tray)
+    // Don't quit on Windows when all windows closed (keep in tray)
     if (process.platform !== 'darwin') {
-      // On Windows, we'll keep running in tray
+      // Keep running in tray
     }
   });
 });
 
 app.on('before-quit', () => {
   if (serverProcess) {
-    serverProcess.kill();
+    try {
+      serverProcess.kill('SIGTERM');
+    } catch (e) {
+      console.error('Error killing server:', e);
+    }
   }
+});
+
+// Handle uncaught exceptions
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught Exception:', err);
+  // Don't crash the app
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('Unhandled Rejection at:', promise, 'reason:', reason);
 });
