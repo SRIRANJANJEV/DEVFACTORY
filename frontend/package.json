@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "description": "DEVFACTORY - AI-powered coding task factory",
-  "main": "electron.js",
+  "main": "electron.cjs",
   "author": "Team VISION X",
   "license": "MIT",
   "type": "module",
@@ -45,7 +45,7 @@
     },
     "files": [
       "dist/**/*",
-      "electron.js",
+      "electron.cjs",
       "preload.js"
     ],
     "win": {
